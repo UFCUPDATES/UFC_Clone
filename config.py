@@ -15,21 +15,21 @@ API_HASH = getenv("API_HASH")
 BOT_TOKEN = getenv("BOT_TOKEN")
 BOT_ID = getenv("BOT_ID")
 # -------------------------------------------------------
-OWNER_USERNAME = getenv("OWNER_USERNAME","oyekanhaa")
+OWNER_USERNAME = getenv("OWNER_USERNAME","l_HEART_BEAT_l")
 # --------------------------------------------------------
-BOT_USERNAME = getenv("BOT_USERNAME" , "Pikaaclonebot")
+BOT_USERNAME = getenv("BOT_USERNAME" , "TamannaCloneBot")
 # --------------------------------------------------------
-BOT_NAME = getenv("BOT_NAME" , "pikachu")
+BOT_NAME = getenv("BOT_NAME" , " ")
 # ---------------------------------------------------------
-ASSUSERNAME = getenv("ASSUSERNAME" , "pikaassistant")
+ASSUSERNAME = getenv("ASSUSERNAME" , " ")
 # ---------------------------------------------------------
 
 
 #---------------------------------------------------------------
 #---------------------------------------------------------------
 MONGO_DB_URI = getenv("MONGO_DB_URI")
-API_URL = getenv("API_URL", 'https://api.thequickearn.xyz') #youtube song url
-API_KEY = getenv("API_KEY", '') # youtube song api key, generate free key or buy paid plan from panel.thequickearn.xyz
+YTPROXY_URL = getenv("YTPROXY_URL", 'https://tgapi.xbitcode.com') ## xBit Music Endpoint.
+YT_API_KEY = getenv("YT_API_KEY" , None ) ## Your API key like: xbit_10000000xx0233 Get from  https://t.me/tgmusic_apibot
 
 #---------------------------------------------------------------
 #---------------------------------------------------------------
@@ -43,7 +43,7 @@ LOGGER_ID = int(getenv("LOGGER_ID"))
 CLONE_LOGGER = LOGGER_ID
 # ----------------------------------------------------------------
 # ----------------------------------------------------------------
-OWNER_ID = int(getenv("OWNER_ID", 7682307978))
+OWNER_ID = int(getenv("OWNER_ID", 8195333063))
 # -----------------------------------------------------------------
 # -----------------------------------------------------------------
 # config.py
@@ -74,8 +74,8 @@ GIT_TOKEN = getenv(
 
 # ------------------------------------------------------------------------
 # -------------------------------------------------------------------------
-SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/aboutkanha")
-SUPPORT_CHAT = getenv("SUPPORT_CHAT", "https://t.me/kanhasworld")
+SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/l_HEARTBEAT_l")
+SUPPORT_CHAT = getenv("SUPPORT_CHAT", "https://t.me/ll_P_U_L_lI")
 #-----------------------------------------------------
 # -------------------------------------------------------------------------------
 
@@ -144,8 +144,8 @@ confirmer = {}
 # ------------------------------------------------------------------------
 
 STREAMI_PICS = [
-           "https://files.catbox.moe/6ewyca.jpg",
-        "https://files.catbox.moe/cbpj3q.jpg",
+           "https://files.catbox.moe/u8ray8.jpg",
+        "https://files.catbox.moe/spenfn.jpg",
         "https://files.catbox.moe/hn384x.jpg",
         "https://files.catbox.moe/0acktl.jpg",
         "https://files.catbox.moe/s1pxqw.jpg",
