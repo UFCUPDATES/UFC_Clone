@@ -30,7 +30,7 @@ def track_markup(_, videoid, user_id, channel, fplay):
 
 def stream_markup_timer(_, chat_id, played, dur):
     played_sec = time_to_seconds(played)
-    duration_sec = time_to_seconds(dur)
+    duration_sec = time_to_seconds(dur) or 1
     percentage = (played_sec / duration_sec) * 100
     umm = math.floor(percentage)
     if 0 < umm <= 10:
@@ -125,7 +125,7 @@ def livestream_markup(_, videoid, user_id, mode, channel, fplay):
 
 
 def slider_markup(_, videoid, user_id, query, query_type, channel, fplay):
-    query = f"{query[:20]}"
+    query_short = f"{query[:20]}"
     buttons = [
         [
             InlineKeyboardButton(
@@ -140,15 +140,15 @@ def slider_markup(_, videoid, user_id, query, query_type, channel, fplay):
         [
             InlineKeyboardButton(
                 text="◁",
-                callback_data=f"slider B|{query_type}|{query}|{user_id}|{channel}|{fplay}",
+                callback_data=f"slider B|{query_type}|{query_short}|{user_id}|{channel}|{fplay}",
             ),
             InlineKeyboardButton(
                 text=_["CLOSE_BUTTON"],
-                callback_data=f"forceclose {query}|{user_id}",
+                callback_data=f"forceclose {query_short}|{user_id}",
             ),
             InlineKeyboardButton(
                 text="▷",
-                callback_data=f"slider F|{query_type}|{query}|{user_id}|{channel}|{fplay}",
+                callback_data=f"slider F|{query_type}|{query_short}|{user_id}|{channel}|{fplay}",
             ),
         ],
     ]
@@ -222,12 +222,8 @@ def stream_markup2(_, chat_id):
             InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}"),
         ],
         [
-            InlineKeyboardButton(
-                text="𝐇єᴧʀ፝֠֩ᴛʙєᴧᴛ", url=f"https://t.me/l_HEART_BEAT_l"
-            ),
-            InlineKeyboardButton(
-                text="ᴄʜᴀᴛ", url=f"https://t.me/l_HEARTBEAT_l"
-            ),
+            InlineKeyboardButton(text="ᴏᴡɴᴇʀ", url=f"https://t.me/{OWNER_USERNAME}"),
+            InlineKeyboardButton(text="ᴄʜᴀᴛ", url=f"https://t.me/{SUPPORT_CHAT}"),
         ],
         [
             InlineKeyboardButton(text=_["CLOSEMENU_BUTTON"], callback_data="close"),
@@ -238,7 +234,7 @@ def stream_markup2(_, chat_id):
 
 def stream_markup_timer2(_, chat_id, played, dur):
     played_sec = time_to_seconds(played)
-    duration_sec = time_to_seconds(dur)
+    duration_sec = time_to_seconds(dur) or 1
     percentage = (played_sec / duration_sec) * 100
     umm = math.floor(percentage)
     if 0 < umm <= 40:
@@ -253,7 +249,7 @@ def stream_markup_timer2(_, chat_id, played, dur):
         bar = "————◉——————"
     elif 50 <= umm < 60:
         bar = "——————◉————"
-    elif 50 <= umm < 70:
+    elif 60 <= umm < 70:
         bar = "———————◉———"
     else:
         bar = "——————————◉"
@@ -431,10 +427,9 @@ def panel_markup_3(_, videoid, chat_id):
     return buttons
 
 
-# Zeo
 def panel_markup_4(_, vidid, chat_id, played, dur):
     played_sec = time_to_seconds(played)
-    duration_sec = time_to_seconds(dur)
+    duration_sec = time_to_seconds(dur) or 1
     percentage = (played_sec / duration_sec) * 100
     umm = math.floor(percentage)
     if 0 < umm <= 40:
@@ -449,7 +444,7 @@ def panel_markup_4(_, vidid, chat_id, played, dur):
         bar = "————◉——————"
     elif 50 <= umm < 60:
         bar = "——————◉————"
-    elif 50 <= umm < 70:
+    elif 60 <= umm < 70:
         bar = "———————◉———"
     else:
         bar = "——————————◉"
@@ -488,34 +483,18 @@ def panel_markup_4(_, vidid, chat_id, played, dur):
             ),
         ],
     ]
+
     return buttons
 
 
 def panel_markup_clone(_, vidid, chat_id):
     buttons = [
-        # playback controls
         [
             InlineKeyboardButton(text="▷", callback_data=f"ADMIN Resume|{chat_id}"),
             InlineKeyboardButton(text="II", callback_data=f"ADMIN Pause|{chat_id}"),
             InlineKeyboardButton(text="‣‣I", callback_data=f"ADMIN Skip|{chat_id}"),
             InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}"),
         ],
-        # short-seek + yt-api row
-        [
-            InlineKeyboardButton("<- 20s", callback_data=f"ADMIN Backward|{chat_id}"),
-            InlineKeyboardButton(text="ʏᴛ-ᴀᴘɪ", callback_data="oapi"),
-            InlineKeyboardButton("20s + >", callback_data=f"ADMIN Forward|{chat_id}"),
-        ],
-        # add-bot / invite row
-        [
-            InlineKeyboardButton(
-                "✙ ʌᴅᴅ ϻє ʙᴀʙу ✙",
-                url="https://t.me/TamannaCloneBot?startgroup=true",
-            ),
-        ],
-        # close button
-        [
-            InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close"),
-        ],
+        [InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close")],
     ]
     return buttons
