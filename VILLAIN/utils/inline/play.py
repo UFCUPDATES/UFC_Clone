@@ -30,7 +30,7 @@ def track_markup(_, videoid, user_id, channel, fplay):
 
 def stream_markup_timer(_, chat_id, played, dur):
     played_sec = time_to_seconds(played)
-    duration_sec = time_to_seconds(dur) or 1
+    duration_sec = time_to_seconds(dur)
     percentage = (played_sec / duration_sec) * 100
     umm = math.floor(percentage)
     if 0 < umm <= 10:
@@ -66,7 +66,7 @@ def stream_markup_timer(_, chat_id, played, dur):
             InlineKeyboardButton(text="‣‣I", callback_data=f"ADMIN Skip|{chat_id}"),
             InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}"),
         ],
-        [InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close")],
+         [InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close")],
     ]
     return buttons
 
@@ -78,7 +78,7 @@ def stream_markup(_, chat_id):
             InlineKeyboardButton(text="II", callback_data=f"ADMIN Pause|{chat_id}"),
             InlineKeyboardButton(text="‣‣I", callback_data=f"ADMIN Skip|{chat_id}"),
             InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}"),
-        ],
+         ],
         [InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close")],
     ]
     return buttons
@@ -125,7 +125,7 @@ def livestream_markup(_, videoid, user_id, mode, channel, fplay):
 
 
 def slider_markup(_, videoid, user_id, query, query_type, channel, fplay):
-    query_short = f"{query[:20]}"
+    query = f"{query[:20]}"
     buttons = [
         [
             InlineKeyboardButton(
@@ -140,22 +140,22 @@ def slider_markup(_, videoid, user_id, query, query_type, channel, fplay):
         [
             InlineKeyboardButton(
                 text="◁",
-                callback_data=f"slider B|{query_type}|{query_short}|{user_id}|{channel}|{fplay}",
+                callback_data=f"slider B|{query_type}|{query}|{user_id}|{channel}|{fplay}",
             ),
             InlineKeyboardButton(
                 text=_["CLOSE_BUTTON"],
-                callback_data=f"forceclose {query_short}|{user_id}",
+                callback_data=f"forceclose {query}|{user_id}",
             ),
             InlineKeyboardButton(
                 text="▷",
-                callback_data=f"slider F|{query_type}|{query_short}|{user_id}|{channel}|{fplay}",
+                callback_data=f"slider F|{query_type}|{query}|{user_id}|{channel}|{fplay}",
             ),
         ],
     ]
     return buttons
 
+## Telegram Markup
 
-# Telegram Markup
 def telegram_markup(_, chat_id):
     buttons = [
         [
@@ -169,8 +169,11 @@ def telegram_markup(_, chat_id):
     return buttons
 
 
-# Queue Markup
+## Queue Markup
+
+
 def queue_markup(_, videoid, chat_id):
+
     buttons = [
         [
             InlineKeyboardButton(
@@ -203,6 +206,7 @@ def queue_markup(_, videoid, chat_id):
             ),
         ],
     ]
+
     return buttons
 
 
@@ -221,10 +225,15 @@ def stream_markup2(_, chat_id):
             InlineKeyboardButton(text="‣‣I", callback_data=f"ADMIN Skip|{chat_id}"),
             InlineKeyboardButton(text="▢", callback_data=f"ADMIN Stop|{chat_id}"),
         ],
-        [
-            InlineKeyboardButton(text="ᴏᴡɴᴇʀ", url=f"https://t.me/{OWNER_USERNAME}"),
-            InlineKeyboardButton(text="ᴄʜᴀᴛ", url=f"https://t.me/{SUPPORT_CHAT}"),
+[
+            InlineKeyboardButton(
+                text="ᴏᴡɴᴇʀ", url=f"https://t.me/iamakki001"
+            ),
+            InlineKeyboardButton(
+                text="ᴄʜᴀᴛ", url=f"https://t.me/oldskoolgc"
+            ),
         ],
+
         [
             InlineKeyboardButton(text=_["CLOSEMENU_BUTTON"], callback_data="close"),
         ],
@@ -234,7 +243,7 @@ def stream_markup2(_, chat_id):
 
 def stream_markup_timer2(_, chat_id, played, dur):
     played_sec = time_to_seconds(played)
-    duration_sec = time_to_seconds(dur) or 1
+    duration_sec = time_to_seconds(dur)
     percentage = (played_sec / duration_sec) * 100
     umm = math.floor(percentage)
     if 0 < umm <= 40:
@@ -249,7 +258,7 @@ def stream_markup_timer2(_, chat_id, played, dur):
         bar = "————◉——————"
     elif 50 <= umm < 60:
         bar = "——————◉————"
-    elif 60 <= umm < 70:
+    elif 50 <= umm < 70:
         bar = "———————◉———"
     else:
         bar = "——————————◉"
@@ -426,10 +435,10 @@ def panel_markup_3(_, videoid, chat_id):
     ]
     return buttons
 
-
+# Zeo
 def panel_markup_4(_, vidid, chat_id, played, dur):
     played_sec = time_to_seconds(played)
-    duration_sec = time_to_seconds(dur) or 1
+    duration_sec = time_to_seconds(dur)
     percentage = (played_sec / duration_sec) * 100
     umm = math.floor(percentage)
     if 0 < umm <= 40:
@@ -444,7 +453,7 @@ def panel_markup_4(_, vidid, chat_id, played, dur):
         bar = "————◉——————"
     elif 50 <= umm < 60:
         bar = "——————◉————"
-    elif 60 <= umm < 70:
+    elif 50 <= umm < 70:
         bar = "———————◉———"
     else:
         bar = "——————————◉"
@@ -497,4 +506,5 @@ def panel_markup_clone(_, vidid, chat_id):
         ],
         [InlineKeyboardButton(text=_["CLOSE_BUTTON"], callback_data="close")],
     ]
+
     return buttons
