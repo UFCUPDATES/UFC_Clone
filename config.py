@@ -28,7 +28,7 @@ ASSUSERNAME = getenv("ASSUSERNAME" , " ")
 #---------------------------------------------------------------
 #---------------------------------------------------------------
 MONGO_DB_URI = getenv("MONGO_DB_URI")
-API_URL = getenv("API_URL", 'https://api.thequickearn.xyz') #youtube song url
+API_URL = getenv("API_URL", 'https://music.xbitcode.com/') #youtube song url
 API_KEY = getenv("API_KEY", '') # youtube song api key, generate free key or buy paid plan from panel.thequickearn.xyz
 #---------------------------------------------------------------
 #---------------------------------------------------------------
